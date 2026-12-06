@@ -1,17 +1,161 @@
-<!doctype html>
-<html>
+
+<!DOCTYPE html>
+<html lang="pl">
 <head>
-<meta charset="UTF-8">
-<title>Witam</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator faktur XML</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p>Strona Stanisława Prus</p><br><br>
-  <a href="https://prusak74.github.io/tabela.html">tabela Lorem Ipsum</a><br>
-  <a href="https://prusak74.github.io/tabela1.html">tabela druga</a><br>
-  <a href="https://prusak74.github.io/new_1.html">formularz</a><br>
-  <a href="https://prusak74.infy.click">formularz php</a><br>
-  <a href="https://prusak74.infy.click/login.php">strona logowania</a><br>
-  <a href="https://prusak74.github.io/apesyay.html">galeria</a><br>
-  <a href="https://prusak74.github.io/kalkulator.html">kalkulator</a><br>
-  <a href="https://prusak74.github.io/kalkulatorgpt.html">kalkulator w wydaniu AI</a><br>
+
+<div class="container">
+
+    <main class="invoice">
+
+
+
+        <div class="invoice-header">
+            <div>
+                <h2>FAKTURA</h2>
+            </div>
+
+            <div class="document-data">
+                <label>Numer dokumentu</label>
+                <input id="invoiceNumber" value="FV/001/2026">
+
+                <label>Data wystawienia</label>
+                <input id="invoiceDate" type="date">
+
+                <label>Data sprzedaży</label>
+                <input id="saleDate" type="date">
+            </div>
+        </div>
+
+        <div class="parties">
+
+            <section class="party">
+                <h3>Sprzedawca</h3>
+
+                <label>Nazwa firmy</label>
+                <input id="sellerName"
+                       value="Przykładowa Firma Sp. z o.o.">
+
+                <label>Adres</label>
+                <input id="sellerAddress"
+                       value="ul. Przykładowa 10, 00-001 Warszawa">
+
+                <label>NIP</label>
+                <input id="sellerNip"
+                       placeholder="0000000000">
+            </section>
+
+            <section class="party">
+                <h3>Nabywca</h3>
+
+                <label>Nazwa firmy</label>
+                <input id="buyerName"
+                       placeholder="Nazwa nabywcy">
+
+                <label>Adres</label>
+                <input id="buyerAddress"
+                       placeholder="Adres nabywcy">
+
+                <label>NIP</label>
+                <input id="buyerNip"
+                       placeholder="0000000000">
+            </section>
+
+        </div>
+
+        <section class="products-section">
+
+            <div class="section-header">
+                <h3>Pozycje faktury</h3>
+                <span id="productCount">0 produktów</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lp.</th>
+                            <th>Nazwa produktu</th>
+                            <th>Ilość</th>
+                            <th>Cena netto</th>
+                            <th>VAT</th>
+                            <th>Netto</th>
+                            <th>VAT kwota</th>
+                            <th>Brutto</th>
+                            <th>Usuń</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsList"></tbody>
+                </table>
+
+            </div>
+			            <button id="addProduct" class="btn btn-secondary">
+                + Dodaj produkt
+            </button>
+
+        </section>
+
+        <section class="summary">
+
+            <h3>Podsumowanie dokumentu</h3>
+
+            <div class="summary-row">
+                <span>Wartość netto</span>
+                <strong id="totalNet">0,00 zł</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Kwota VAT</span>
+                <strong id="totalVat">0,00 zł</strong>
+            </div>
+
+            <div class="summary-row final">
+                <span>Wartość brutto do zapłaty</span>
+                <strong id="totalGross">0,00 zł</strong>
+            </div>
+
+        </section>
+
+        <section class="payment">
+
+            <h3>Informacje o płatności</h3>
+
+            <div class="payment-grid">
+
+                <div>
+                    <label>Forma płatności</label>
+                    <select id="paymentMethod">
+                        <option value="Przelew">Przelew</option>
+                        <option value="Gotówka">Gotówka</option>
+                        <option value="Karta">Karta</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Termin płatności</label>
+                    <input type="date" id="paymentDate">
+                </div>
+
+            </div>
+
+        </section>
+        <div class="actions">
+            <button id="downloadXML" class="btn btn-primary">
+                Pobierz Fakturę
+            </button>
+        </div>
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
+</html>
